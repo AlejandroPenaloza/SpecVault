@@ -8,7 +8,7 @@
   -------------------------
   Alejandro Penaloza
   Created: 2026/01/02
-  Updated: 2026/11/28
+  Updated: 2026/11/29
 */
 
 
@@ -697,7 +697,3 @@ CREATE TABLE taxon_dist_areas (
 -- index for lookup of taxon-dist_area rows by region
 CREATE INDEX idx_taxon_dist_areas_area_code
 ON taxon_dist_areas(area_code);
-
--- index for lookup of taxon-dist_area rows by taxon
-CREATE INDEX idx_taxon_dist_areas_taxon_id
-ON taxon_dist_areas(taxon_id);

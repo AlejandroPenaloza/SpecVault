@@ -14,7 +14,7 @@
   -------------------------
   Alejandro Penaloza
   Created: 2026/01/02
-  Updated: 2026/11/28
+  Updated: 2026/11/29
 */
 -- DO NOT RUN IN PRODUCTION
 
@@ -2151,3 +2151,17 @@ CREATE TRIGGER trg_items_set_updated_at
 BEFORE UPDATE ON public.items
 FOR EACH ROW
 EXECUTE FUNCTION public.set_updated_at();
+
+
+-- 2026-11-29:
+-- Remove the redundant index on taxon_dist_areas.taxon_id.
+
+-- The composite primary key (taxon_id, area_code) already
+-- provides an index supporting lookups by taxon_id.
+
+-- Removing the separate index reduces unnecessary storage
+-- and index maintenance overhead.
+
+-- Retain the area_code index to support reverse lookups
+-- of taxa by geographic distribution area.
+DROP INDEX public.idx_taxon_dist_areas_taxon_id;
