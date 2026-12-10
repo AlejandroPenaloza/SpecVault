@@ -14,7 +14,7 @@
   -------------------------
   Alejandro Penaloza
   Created: 2026/01/02
-  Updated: 2026/11/29
+  Updated: 2026/12/09
 */
 -- DO NOT RUN IN PRODUCTION
 
@@ -2165,3 +2165,17 @@ EXECUTE FUNCTION public.set_updated_at();
 -- Retain the area_code index to support reverse lookups
 -- of taxa by geographic distribution area.
 DROP INDEX public.idx_taxon_dist_areas_taxon_id;
+
+
+-- 2026-12-09:
+-- Deferred enhancement: collectible-level timestamp maintenance.
+--
+-- The current updated_at automation applies to the items table.
+-- Timestamp propagation from specialized collectible tables
+-- has been identified as a future enhancement.
+--
+-- Implementation is deferred pending further evaluation of
+-- cross-table operations and concurrency requirements.
+--
+-- Tracking Github issue: #2
+-- No database schema changes introduced.
