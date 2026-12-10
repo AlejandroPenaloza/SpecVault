@@ -14,7 +14,7 @@
   -------------------------
   Alejandro Penaloza
   Created: 2026/01/02
-  Updated: 2026/12/09
+  Updated: 2026/12/10
 */
 -- DO NOT RUN IN PRODUCTION
 
@@ -2169,13 +2169,26 @@ DROP INDEX public.idx_taxon_dist_areas_taxon_id;
 
 -- 2026-12-09:
 -- Deferred enhancement: collectible-level timestamp maintenance.
---
 -- The current updated_at automation applies to the items table.
 -- Timestamp propagation from specialized collectible tables
 -- has been identified as a future enhancement.
---
 -- Implementation is deferred pending further evaluation of
 -- cross-table operations and concurrency requirements.
---
 -- Tracking Github issue: #2
 -- No database schema changes introduced.
+
+
+-- 2026/12/10:
+-- Infrastructure incident: PostgreSQL collation version mismatch
+-- (recorded version 153.120; actual version 153.121).
+-- Diagnostic investigation identified 61 potentially affected indexes.
+-- Seven application indexes and one migration-history index were
+-- successfully rebuilt using REINDEX INDEX CONCURRENTLY.
+
+-- Post-maintenance verification confirmed valid and ready index states.
+-- Remediation of the remaining 53 identified managed indexes and the
+-- database collation version refresh remain pending.
+-- Development will continue with residual infrastructure risks acknowledged.
+-- Complete investigation, diagnostic queries, findings, remediation
+-- procedures, and follow-up actions documented in GitHub issue #N.
+-- No logical schema changes introduced. No migration required.
